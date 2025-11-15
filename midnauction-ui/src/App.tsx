@@ -3,6 +3,7 @@ import { ThemeProvider, CssBaseline } from '@mui/material';
 import { theme } from './config/theme';
 import { AuctionProvider } from './contexts/AuctionContext';
 import { MainLayout } from './components/Layout';
+import { LandingPage } from './components/LandingPage';
 import { HomePage } from './components/HomePage';
 import { CreateAuctionPage } from './components/CreateAuctionPage';
 import { AuctionPage } from './components/AuctionPage';
@@ -15,15 +16,49 @@ function App() {
       <CssBaseline />
       <AuctionProvider>
         <Router>
-          <MainLayout isParticipant={false} userRole="participant">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/create-auction" element={<CreateAuctionPage />} />
-              <Route path="/join-participant" element={<JoinParticipantPage />} />
-              <Route path="/join-auctioneer" element={<JoinAuctioneerPage />} />
-              <Route path="/auction/:contractAddress" element={<AuctionPage />} />
-            </Routes>
-          </MainLayout>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route
+              path="/home"
+              element={
+                <MainLayout isParticipant={false} userRole="participant">
+                  <HomePage />
+                </MainLayout>
+              }
+            />
+            <Route
+              path="/create-auction"
+              element={
+                <MainLayout isParticipant={false} userRole="participant">
+                  <CreateAuctionPage />
+                </MainLayout>
+              }
+            />
+            <Route
+              path="/join-participant"
+              element={
+                <MainLayout isParticipant={false} userRole="participant">
+                  <JoinParticipantPage />
+                </MainLayout>
+              }
+            />
+            <Route
+              path="/join-auctioneer"
+              element={
+                <MainLayout isParticipant={false} userRole="participant">
+                  <JoinAuctioneerPage />
+                </MainLayout>
+              }
+            />
+            <Route
+              path="/auction/:contractAddress"
+              element={
+                <MainLayout isParticipant={false} userRole="participant">
+                  <AuctionPage />
+                </MainLayout>
+              }
+            />
+          </Routes>
         </Router>
       </AuctionProvider>
     </ThemeProvider>

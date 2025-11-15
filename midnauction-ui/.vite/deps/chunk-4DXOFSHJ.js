@@ -1,15 +1,15 @@
 import {
   NetworkId as NetworkId2
-} from "./chunk-DNGSTDAL.js";
-import {
-  require_runtime
-} from "./chunk-Q2Z5QJVJ.js";
+} from "./chunk-IWBR7EII.js";
 import {
   NetworkId
-} from "./chunk-Q7UXQQUV.js";
+} from "./chunk-DG44O57A.js";
+import {
+  require_runtime
+} from "./chunk-Y7M6CWE3.js";
 import {
   __toESM
-} from "./chunk-V4OQ3NZ2.js";
+} from "./chunk-PLDDJCW6.js";
 
 // node_modules/@midnight-ntwrk/midnight-js-network-id/dist/index.mjs
 var runtime = __toESM(require_runtime(), 1);
@@ -120,4 +120,4 @@ export {
   stringToNetworkId,
   networkIdToHex
 };
-//# sourceMappingURL=chunk-N77U2XDX.js.map
+//# sourceMappingURL=chunk-4DXOFSHJ.js.map

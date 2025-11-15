@@ -29,6 +29,8 @@
     "@midnight-ntwrk/zswap": "^4.0.0",
     "@mui/icons-material": "^7.1.1",
     "@mui/material": "^7.1.1",
+    "@splinetool/react-spline": "^4.1.0",
+    "@splinetool/runtime": "^1.11.4",
     "buffer": "^6.0.3",
     "fp-ts": "^2.16.11",
     "pino": "^9.9.0",

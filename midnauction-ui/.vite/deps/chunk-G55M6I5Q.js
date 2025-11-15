@@ -2,7 +2,7 @@ import {
   MidnightBech32m,
   ShieldedCoinPublicKey,
   ShieldedEncryptionPublicKey
-} from "./chunk-2ZFTAX75.js";
+} from "./chunk-4BLTOYMJ.js";
 
 // ../node_modules/@midnight-ntwrk/midnight-js-utils/dist/index.mjs
 function assertDefined(value, message) {
@@ -91,4 +91,4 @@ export {
   parseEncPublicKeyToHex,
   assertIsContractAddress
 };
-//# sourceMappingURL=chunk-BSSADFW7.js.map
+//# sourceMappingURL=chunk-G55M6I5Q.js.map

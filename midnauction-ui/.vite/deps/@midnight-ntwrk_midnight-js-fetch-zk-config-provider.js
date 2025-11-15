@@ -1,6 +1,6 @@
 import {
   require_browser_ponyfill
-} from "./chunk-5GTCT7JP.js";
+} from "./chunk-SHZE3N6C.js";
 import {
   InvalidProtocolSchemeError,
   ZKConfigProvider,
@@ -8,10 +8,10 @@ import {
   createVerifierKey,
   createZKIR
 } from "./chunk-EDDV2GWR.js";
-import "./chunk-Q7UXQQUV.js";
+import "./chunk-DG44O57A.js";
 import {
   __toESM
-} from "./chunk-V4OQ3NZ2.js";
+} from "./chunk-PLDDJCW6.js";
 
 // node_modules/@midnight-ntwrk/midnight-js-fetch-zk-config-provider/dist/index.mjs
 var import_cross_fetch = __toESM(require_browser_ponyfill(), 1);
