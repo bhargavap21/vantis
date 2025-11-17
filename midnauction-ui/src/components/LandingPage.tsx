@@ -1,4 +1,4 @@
-import { Box, Container, Typography, Button, Card, CardContent, Grid, AppBar, Toolbar } from '@mui/material';
+import { Box, Container, Typography, Button, AppBar, Toolbar } from '@mui/material';
 import {
   Security,
   Visibility,
@@ -12,9 +12,21 @@ import {
   Menu as MenuIcon
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import ServicesSection from './ServicesSection';
+import { HowItWorksSection } from './HowItWorksSection';
 
 export function LandingPage() {
   const navigate = useNavigate();
+  const [loadSpline, setLoadSpline] = useState(false);
+
+  useEffect(() => {
+    // Defer Spline loading to improve initial page load performance
+    const timer = setTimeout(() => {
+      setLoadSpline(true);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <Box sx={{ minHeight: '100vh', overflow: 'hidden', margin: 0, padding: 0 }}>
@@ -142,43 +154,46 @@ export function LandingPage() {
           },
         }}
       >
-        {/* Spline 3D Interactive Background */}
-        <Box
-          sx={{
-            position: 'absolute',
-            top: '58%',
-            left: '55%',
-            transform: 'translate(-50%, -50%)',
-            width: '120%',
-            height: '120%',
-            overflow: 'hidden',
-            opacity: 0.7,
-            pointerEvents: 'all',
-            zIndex: 0,
-            animation: 'fadeInScale 1.5s ease-out forwards',
-            '@keyframes fadeInScale': {
-              '0%': {
-                opacity: 0,
-                transform: 'translate(-50%, -50%) scale(0.95)',
+        {/* Spline 3D Interactive Background - Lazy Loaded */}
+        {loadSpline && (
+          <Box
+            sx={{
+              position: 'absolute',
+              top: '58%',
+              left: '55%',
+              transform: 'translate(-50%, -50%)',
+              width: '120%',
+              height: '120%',
+              overflow: 'hidden',
+              opacity: 0.7,
+              pointerEvents: 'all',
+              zIndex: 0,
+              animation: 'fadeInScale 1.5s ease-out forwards',
+              '@keyframes fadeInScale': {
+                '0%': {
+                  opacity: 0,
+                  transform: 'translate(-50%, -50%) scale(0.95)',
+                },
+                '100%': {
+                  opacity: 0.7,
+                  transform: 'translate(-50%, -50%) scale(1)',
+                },
               },
-              '100%': {
-                opacity: 0.7,
-                transform: 'translate(-50%, -50%) scale(1)',
+              '& iframe': {
+                pointerEvents: 'auto',
               },
-            },
-            '& iframe': {
-              pointerEvents: 'auto',
-            },
-          }}
-        >
-          <iframe
-            src='https://my.spline.design/boxeshover-IquqySxtakKQMWn5ATnxvVAQ/'
-            frameBorder='0'
-            width='100%'
-            height='100%'
-            style={{ display: 'block' }}
-          ></iframe>
-        </Box>
+            }}
+          >
+            <iframe
+              src='https://my.spline.design/boxeshover-IquqySxtakKQMWn5ATnxvVAQ/'
+              frameBorder='0'
+              width='100%'
+              height='100%'
+              style={{ display: 'block' }}
+              loading="lazy"
+            ></iframe>
+          </Box>
+        )}
 
         {/* Animated moving stars background */}
         <Box
@@ -342,355 +357,617 @@ export function LandingPage() {
         </Container>
       </Box>
 
-      {/* Features Section */}
-      <Container maxWidth="lg" sx={{ py: 10 }}>
-        <Box textAlign="center" mb={8}>
-          <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: 700, mb: 2 }}>
-            Why Choose Our Platform?
-          </Typography>
-          <Typography variant="h6" color="text.secondary">
-            Built on Midnight Network for maximum privacy and security
-          </Typography>
-        </Box>
+      {/* Services Section - Replicating Framer Template Structure */}
+      <ServicesSection />
 
-        <Grid container spacing={4}>
-          <Grid item xs={12} md={4}>
-            <Card
-              sx={{
-                height: '100%',
-                background: 'linear-gradient(135deg, rgba(121, 40, 202, 0.1) 0%, rgba(30, 30, 30, 0.5) 100%)',
-                border: '1px solid rgba(121, 40, 202, 0.2)',
-                borderRadius: '16px',
-                transition: 'transform 0.3s ease-in-out',
-                '&:hover': {
-                  transform: 'translateY(-8px)',
-                },
-              }}
-            >
-              <CardContent sx={{ p: 4 }}>
-                <Box
-                  sx={{
-                    width: 64,
-                    height: 64,
-                    borderRadius: '16px',
-                    background: 'linear-gradient(135deg, #7928ca 0%, #ff0080 100%)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    mb: 3,
-                  }}
-                >
-                  <Lock sx={{ fontSize: 32, color: 'white' }} />
-                </Box>
-                <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
-                  Private Bidding
-                </Typography>
-                <Typography variant="body1" color="text.secondary">
-                  Bids remain completely private during the submission period. No one can see or influence other bids until the deadline passes.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid item xs={12} md={4}>
-            <Card
-              sx={{
-                height: '100%',
-                background: 'linear-gradient(135deg, rgba(25, 118, 210, 0.1) 0%, rgba(30, 30, 30, 0.5) 100%)',
-                border: '1px solid rgba(25, 118, 210, 0.2)',
-                borderRadius: '16px',
-                transition: 'transform 0.3s ease-in-out',
-                '&:hover': {
-                  transform: 'translateY(-8px)',
-                },
-              }}
-            >
-              <CardContent sx={{ p: 4 }}>
-                <Box
-                  sx={{
-                    width: 64,
-                    height: 64,
-                    borderRadius: '16px',
-                    background: 'linear-gradient(135deg, #1976d2 0%, #00bcd4 100%)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    mb: 3,
-                  }}
-                >
-                  <Security sx={{ fontSize: 32, color: 'white' }} />
-                </Box>
-                <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
-                  Tamper-Proof
-                </Typography>
-                <Typography variant="body1" color="text.secondary">
-                  Built on blockchain with zero-knowledge proofs. Bids cannot be altered, deleted, or manipulated after submission.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid item xs={12} md={4}>
-            <Card
-              sx={{
-                height: '100%',
-                background: 'linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(30, 30, 30, 0.5) 100%)',
-                border: '1px solid rgba(76, 175, 80, 0.2)',
-                borderRadius: '16px',
-                transition: 'transform 0.3s ease-in-out',
-                '&:hover': {
-                  transform: 'translateY(-8px)',
-                },
-              }}
-            >
-              <CardContent sx={{ p: 4 }}>
-                <Box
-                  sx={{
-                    width: 64,
-                    height: 64,
-                    borderRadius: '16px',
-                    background: 'linear-gradient(135deg, #4caf50 0%, #8bc34a 100%)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    mb: 3,
-                  }}
-                >
-                  <Visibility sx={{ fontSize: 32, color: 'white' }} />
-                </Box>
-                <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
-                  Full Transparency
-                </Typography>
-                <Typography variant="body1" color="text.secondary">
-                  All bids are revealed simultaneously when the deadline passes. The winning bid is automatically selected by the system.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-        </Grid>
-      </Container>
-
-      {/* How It Works Section */}
-      <Box sx={{ backgroundColor: 'rgba(30, 30, 30, 0.5)', py: 10 }}>
+      {/* Features Section - Framer Style */}
+      <Box
+        component="section"
+        sx={{
+          width: '100%',
+          py: { xs: 10, md: 16 },
+          backgroundColor: '#000000',
+        }}
+      >
         <Container maxWidth="lg">
-          <Box textAlign="center" mb={8}>
-            <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: 700, mb: 2 }}>
-              How It Works
-            </Typography>
-            <Typography variant="h6" color="text.secondary">
-              Simple, secure, and transparent process
-            </Typography>
+          {/* Header */}
+          <Box
+            sx={{
+              textAlign: 'center',
+              mb: { xs: 6, md: 8 },
+              willChange: 'transform',
+              opacity: 1,
+              transform: 'none',
+            }}
+          >
+            <Box
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: 'rgba(13, 13, 13, 0.8)',
+                border: '1px solid rgb(34, 34, 34)',
+                borderRadius: '6px',
+                px: 2.5,
+                py: 1,
+                mb: 4,
+              }}
+            >
+              <Typography
+                component="p"
+                sx={{
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  letterSpacing: '0.05em',
+                  color: 'white',
+                  lineHeight: 1.2,
+                  m: 0,
+                }}
+              >
+                Platform Features
+              </Typography>
+            </Box>
+
+            <Box sx={{ mb: 3 }}>
+              <Typography
+                component="h2"
+                sx={{
+                  fontSize: { xs: '36px', md: '56px', lg: '64px' },
+                  fontWeight: 700,
+                  lineHeight: 1.1,
+                  color: 'white',
+                  textAlign: 'center',
+                  letterSpacing: '-0.02em',
+                  m: 0,
+                  fontFamily: 'Inter, sans-serif',
+                }}
+              >
+                Why Choose Our Platform?
+              </Typography>
+            </Box>
+
+            <Box>
+              <Typography
+                component="p"
+                sx={{
+                  fontSize: { xs: '16px', md: '18px' },
+                  fontWeight: 400,
+                  lineHeight: 1.6,
+                  color: 'rgba(255, 255, 255, 0.65)',
+                  textAlign: 'center',
+                  maxWidth: '700px',
+                  mx: 'auto',
+                  m: 0,
+                }}
+              >
+                Built on Midnight Network for maximum privacy and security
+              </Typography>
+            </Box>
           </Box>
 
-          <Grid container spacing={6} alignItems="center">
-            {/* For Government Agencies */}
-            <Grid item xs={12} md={6}>
+          {/* Cards Grid */}
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+              gap: { xs: 3, md: 4 },
+              width: '100%',
+            }}
+          >
+            {/* Card 1 */}
+            <Box
+              sx={{
+                backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                border: '1px solid rgb(34, 34, 34)',
+                borderRadius: '12px',
+                p: { xs: 4, md: 5 },
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 2.5,
+                transition: 'all 0.3s ease',
+                '&:hover': {
+                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  borderColor: 'rgb(50, 50, 50)',
+                },
+              }}
+            >
               <Box
                 sx={{
-                  p: 4,
-                  borderRadius: '16px',
-                  background: 'linear-gradient(135deg, rgba(121, 40, 202, 0.1) 0%, rgba(30, 30, 30, 0.3) 100%)',
-                  border: '1px solid rgba(121, 40, 202, 0.2)',
+                  width: 48,
+                  height: 48,
+                  borderRadius: '8px',
+                  backgroundColor: 'rgba(129, 74, 200, 0.15)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}
               >
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
-                  <AccountBalance sx={{ fontSize: 40, color: '#7928ca' }} />
-                  <Typography variant="h4" sx={{ fontWeight: 700 }}>
-                    For Government Agencies
-                  </Typography>
-                </Box>
-
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                  {[
-                    { step: '1', text: 'Post your RFP with project details and requirements' },
-                    { step: '2', text: 'Set bidding deadline and evaluation criteria' },
-                    { step: '3', text: 'All bids are automatically revealed after deadline' },
-                    { step: '4', text: 'System selects winner based on your criteria' },
-                  ].map((item) => (
-                    <Box key={item.step} sx={{ display: 'flex', alignItems: 'start', gap: 2 }}>
-                      <Box
-                        sx={{
-                          minWidth: 40,
-                          height: 40,
-                          borderRadius: '50%',
-                          background: 'linear-gradient(135deg, #7928ca 0%, #ff0080 100%)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontWeight: 700,
-                          fontSize: '1.2rem',
-                        }}
-                      >
-                        {item.step}
-                      </Box>
-                      <Typography variant="body1" sx={{ pt: 1 }}>
-                        {item.text}
-                      </Typography>
-                    </Box>
-                  ))}
-                </Box>
+                <Lock sx={{ fontSize: 24, color: 'rgb(183, 148, 246)' }} />
               </Box>
-            </Grid>
+              <Typography
+                component="h3"
+                sx={{
+                  fontSize: '20px',
+                  fontWeight: 600,
+                  color: 'white',
+                  lineHeight: 1.3,
+                  m: 0,
+                }}
+              >
+                Private Bidding
+              </Typography>
+              <Typography
+                component="p"
+                sx={{
+                  fontSize: '15px',
+                  fontWeight: 400,
+                  color: 'rgba(255, 255, 255, 0.65)',
+                  lineHeight: 1.6,
+                  m: 0,
+                }}
+              >
+                Bids remain completely private during the submission period. No one can see or influence other bids until the deadline passes.
+              </Typography>
+            </Box>
 
-            {/* For Businesses */}
-            <Grid item xs={12} md={6}>
+            {/* Card 2 */}
+            <Box
+              sx={{
+                backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                border: '1px solid rgb(34, 34, 34)',
+                borderRadius: '12px',
+                p: { xs: 4, md: 5 },
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 2.5,
+                transition: 'all 0.3s ease',
+                '&:hover': {
+                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  borderColor: 'rgb(50, 50, 50)',
+                },
+              }}
+            >
               <Box
                 sx={{
-                  p: 4,
-                  borderRadius: '16px',
-                  background: 'linear-gradient(135deg, rgba(25, 118, 210, 0.1) 0%, rgba(30, 30, 30, 0.3) 100%)',
-                  border: '1px solid rgba(25, 118, 210, 0.2)',
+                  width: 48,
+                  height: 48,
+                  borderRadius: '8px',
+                  backgroundColor: 'rgba(129, 74, 200, 0.15)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}
               >
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
-                  <Business sx={{ fontSize: 40, color: '#1976d2' }} />
-                  <Typography variant="h4" sx={{ fontWeight: 700 }}>
-                    For Businesses
-                  </Typography>
-                </Box>
-
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                  {[
-                    { step: '1', text: 'Browse available government RFPs' },
-                    { step: '2', text: 'Submit your bid privately before deadline' },
-                    { step: '3', text: 'Your bid stays hidden from competitors' },
-                    { step: '4', text: 'All bids revealed simultaneously - may the best bid win!' },
-                  ].map((item) => (
-                    <Box key={item.step} sx={{ display: 'flex', alignItems: 'start', gap: 2 }}>
-                      <Box
-                        sx={{
-                          minWidth: 40,
-                          height: 40,
-                          borderRadius: '50%',
-                          background: 'linear-gradient(135deg, #1976d2 0%, #00bcd4 100%)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontWeight: 700,
-                          fontSize: '1.2rem',
-                        }}
-                      >
-                        {item.step}
-                      </Box>
-                      <Typography variant="body1" sx={{ pt: 1 }}>
-                        {item.text}
-                      </Typography>
-                    </Box>
-                  ))}
-                </Box>
+                <Security sx={{ fontSize: 24, color: 'rgb(183, 148, 246)' }} />
               </Box>
-            </Grid>
-          </Grid>
+              <Typography
+                component="h3"
+                sx={{
+                  fontSize: '20px',
+                  fontWeight: 600,
+                  color: 'white',
+                  lineHeight: 1.3,
+                  m: 0,
+                }}
+              >
+                Tamper-Proof
+              </Typography>
+              <Typography
+                component="p"
+                sx={{
+                  fontSize: '15px',
+                  fontWeight: 400,
+                  color: 'rgba(255, 255, 255, 0.65)',
+                  lineHeight: 1.6,
+                  m: 0,
+                }}
+              >
+                Built on blockchain with zero-knowledge proofs. Bids cannot be altered, deleted, or manipulated after submission.
+              </Typography>
+            </Box>
+
+            {/* Card 3 */}
+            <Box
+              sx={{
+                backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                border: '1px solid rgb(34, 34, 34)',
+                borderRadius: '12px',
+                p: { xs: 4, md: 5 },
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 2.5,
+                transition: 'all 0.3s ease',
+                '&:hover': {
+                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  borderColor: 'rgb(50, 50, 50)',
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  width: 48,
+                  height: 48,
+                  borderRadius: '8px',
+                  backgroundColor: 'rgba(129, 74, 200, 0.15)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Visibility sx={{ fontSize: 24, color: 'rgb(183, 148, 246)' }} />
+              </Box>
+              <Typography
+                component="h3"
+                sx={{
+                  fontSize: '20px',
+                  fontWeight: 600,
+                  color: 'white',
+                  lineHeight: 1.3,
+                  m: 0,
+                }}
+              >
+                Full Transparency
+              </Typography>
+              <Typography
+                component="p"
+                sx={{
+                  fontSize: '15px',
+                  fontWeight: 400,
+                  color: 'rgba(255, 255, 255, 0.65)',
+                  lineHeight: 1.6,
+                  m: 0,
+                }}
+              >
+                All bids are revealed simultaneously when the deadline passes. The winning bid is automatically selected by the system.
+              </Typography>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
-      {/* Benefits Section */}
-      <Container maxWidth="lg" sx={{ py: 10 }}>
-        <Box textAlign="center" mb={8}>
-          <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: 700, mb: 2 }}>
-            Built for Trust & Fairness
-          </Typography>
-          <Typography variant="h6" color="text.secondary">
-            Addressing the core challenges in government procurement
-          </Typography>
-        </Box>
+      {/* How It Works Section - New Framer-Style Layout */}
+      <HowItWorksSection />
 
-        <Grid container spacing={3}>
-          {[
-            {
-              icon: <CheckCircle />,
-              title: 'No Bid Rigging',
-              description: 'Companies cannot see or undercut each other\'s bids',
-            },
-            {
-              icon: <CheckCircle />,
-              title: 'Complete Audit Trail',
-              description: 'Every action is recorded on the blockchain permanently',
-            },
-            {
-              icon: <CheckCircle />,
-              title: 'Automated Winner Selection',
-              description: 'No manual intervention - criteria-based automatic selection',
-            },
-            {
-              icon: <CheckCircle />,
-              title: 'Cost Effective',
-              description: 'Reduce administrative overhead with automated processes',
-            },
-            {
-              icon: <CheckCircle />,
-              title: 'Legal Compliance',
-              description: 'Meet procurement regulations with verifiable processes',
-            },
-            {
-              icon: <CheckCircle />,
-              title: 'Time Efficient',
-              description: 'Streamlined process from posting to winner selection',
-            },
-          ].map((benefit, index) => (
-            <Grid item xs={12} sm={6} md={4} key={index}>
-              <Box sx={{ display: 'flex', gap: 2, alignItems: 'start' }}>
-                <Box sx={{ color: '#4caf50', pt: 0.5 }}>{benefit.icon}</Box>
+      {/* Benefits Section - Framer Style */}
+      <Box
+        component="section"
+        sx={{
+          width: '100%',
+          py: { xs: 10, md: 16 },
+          backgroundColor: '#000000',
+        }}
+      >
+        <Container maxWidth="lg">
+          {/* Header */}
+          <Box
+            sx={{
+              textAlign: 'center',
+              mb: { xs: 6, md: 8 },
+              willChange: 'transform',
+              opacity: 1,
+              transform: 'none',
+            }}
+          >
+            <Box
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: 'rgba(13, 13, 13, 0.8)',
+                border: '1px solid rgb(34, 34, 34)',
+                borderRadius: '6px',
+                px: 2.5,
+                py: 1,
+                mb: 4,
+              }}
+            >
+              <Typography
+                component="p"
+                sx={{
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  letterSpacing: '0.05em',
+                  color: 'white',
+                  lineHeight: 1.2,
+                  m: 0,
+                }}
+              >
+                Benefits
+              </Typography>
+            </Box>
+
+            <Box sx={{ mb: 3 }}>
+              <Typography
+                component="h2"
+                sx={{
+                  fontSize: { xs: '36px', md: '56px', lg: '64px' },
+                  fontWeight: 700,
+                  lineHeight: 1.1,
+                  color: 'white',
+                  textAlign: 'center',
+                  letterSpacing: '-0.02em',
+                  m: 0,
+                  fontFamily: 'Inter, sans-serif',
+                }}
+              >
+                Built for Trust & Fairness
+              </Typography>
+            </Box>
+
+            <Box>
+              <Typography
+                component="p"
+                sx={{
+                  fontSize: { xs: '16px', md: '18px' },
+                  fontWeight: 400,
+                  lineHeight: 1.6,
+                  color: 'rgba(255, 255, 255, 0.65)',
+                  textAlign: 'center',
+                  maxWidth: '700px',
+                  mx: 'auto',
+                  m: 0,
+                }}
+              >
+                Addressing the core challenges in government procurement
+              </Typography>
+            </Box>
+          </Box>
+
+          {/* Benefits Grid */}
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' },
+              gap: { xs: 3, md: 4 },
+              width: '100%',
+            }}
+          >
+            {[
+              {
+                icon: <CheckCircle />,
+                title: 'No Bid Rigging',
+                description: 'Companies cannot see or undercut each other\'s bids',
+              },
+              {
+                icon: <CheckCircle />,
+                title: 'Complete Audit Trail',
+                description: 'Every action is recorded on the blockchain permanently',
+              },
+              {
+                icon: <CheckCircle />,
+                title: 'Automated Winner Selection',
+                description: 'No manual intervention - criteria-based automatic selection',
+              },
+              {
+                icon: <CheckCircle />,
+                title: 'Cost Effective',
+                description: 'Reduce administrative overhead with automated processes',
+              },
+              {
+                icon: <CheckCircle />,
+                title: 'Legal Compliance',
+                description: 'Meet procurement regulations with verifiable processes',
+              },
+              {
+                icon: <CheckCircle />,
+                title: 'Time Efficient',
+                description: 'Streamlined process from posting to winner selection',
+              },
+            ].map((benefit, index) => (
+              <Box
+                key={index}
+                sx={{
+                  display: 'flex',
+                  gap: 2,
+                  alignItems: 'flex-start',
+                  p: { xs: 3, md: 4 },
+                  backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                  border: '1px solid rgb(34, 34, 34)',
+                  borderRadius: '12px',
+                  transition: 'all 0.3s ease',
+                  '&:hover': {
+                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                    borderColor: 'rgb(50, 50, 50)',
+                  },
+                }}
+              >
+                <Box
+                  sx={{
+                    width: 24,
+                    height: 24,
+                    flexShrink: 0,
+                    color: 'rgb(183, 148, 246)',
+                    mt: 0.5,
+                  }}
+                >
+                  {benefit.icon}
+                </Box>
                 <Box>
-                  <Typography variant="h6" sx={{ fontWeight: 600, mb: 0.5 }}>
+                  <Typography
+                    component="h3"
+                    sx={{
+                      fontSize: '18px',
+                      fontWeight: 600,
+                      color: 'white',
+                      lineHeight: 1.3,
+                      mb: 1,
+                    }}
+                  >
                     {benefit.title}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography
+                    component="p"
+                    sx={{
+                      fontSize: '15px',
+                      fontWeight: 400,
+                      color: 'rgba(255, 255, 255, 0.65)',
+                      lineHeight: 1.6,
+                      m: 0,
+                    }}
+                  >
                     {benefit.description}
                   </Typography>
                 </Box>
               </Box>
-            </Grid>
-          ))}
-        </Grid>
-      </Container>
+            ))}
+          </Box>
+        </Container>
+      </Box>
 
-      {/* CTA Section */}
+      {/* CTA Section - Framer Style */}
       <Box
+        component="section"
         sx={{
-          background: 'linear-gradient(135deg, rgba(121, 40, 202, 0.2) 0%, rgba(25, 118, 210, 0.2) 100%)',
-          py: 10,
+          width: '100%',
+          py: { xs: 12, md: 16 },
+          backgroundColor: '#000000',
+          position: 'relative',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'radial-gradient(ellipse at center, rgba(129, 74, 200, 0.15) 0%, transparent 70%)',
+            pointerEvents: 'none',
+          },
         }}
       >
         <Container maxWidth="md">
-          <Box textAlign="center">
-            <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '3rem' }, fontWeight: 700, mb: 3 }}>
-              Ready to Get Started?
-            </Typography>
-            <Typography variant="h6" color="text.secondary" sx={{ mb: 5 }}>
-              Join the future of government procurement today
-            </Typography>
-            <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Box
+            sx={{
+              textAlign: 'center',
+              position: 'relative',
+              zIndex: 1,
+            }}
+          >
+            {/* Badge */}
+            <Box
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: 'rgba(13, 13, 13, 0.8)',
+                border: '1px solid rgb(34, 34, 34)',
+                borderRadius: '6px',
+                px: 2.5,
+                py: 1,
+                mb: 4,
+              }}
+            >
+              <Typography
+                component="p"
+                sx={{
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  letterSpacing: '0.05em',
+                  color: 'white',
+                  lineHeight: 1.2,
+                  m: 0,
+                }}
+              >
+                Get Started
+              </Typography>
+            </Box>
+
+            {/* Heading */}
+            <Box sx={{ mb: 3 }}>
+              <Typography
+                component="h2"
+                sx={{
+                  fontSize: { xs: '36px', md: '56px', lg: '64px' },
+                  fontWeight: 700,
+                  lineHeight: 1.1,
+                  color: 'white',
+                  textAlign: 'center',
+                  letterSpacing: '-0.02em',
+                  m: 0,
+                  fontFamily: 'Inter, sans-serif',
+                }}
+              >
+                Ready to Get Started?
+              </Typography>
+            </Box>
+
+            {/* Subheading */}
+            <Box sx={{ mb: 6 }}>
+              <Typography
+                component="p"
+                sx={{
+                  fontSize: { xs: '16px', md: '18px' },
+                  fontWeight: 400,
+                  lineHeight: 1.6,
+                  color: 'rgba(255, 255, 255, 0.65)',
+                  textAlign: 'center',
+                  maxWidth: '600px',
+                  mx: 'auto',
+                  m: 0,
+                  mb: 6,
+                }}
+              >
+                Join the future of government procurement today
+              </Typography>
+            </Box>
+
+            {/* CTA Buttons */}
+            <Box
+              sx={{
+                display: 'flex',
+                gap: 3,
+                justifyContent: 'center',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+              }}
+            >
               <Button
                 variant="contained"
                 size="large"
                 startIcon={<Gavel />}
                 onClick={() => navigate('/create-auction')}
                 sx={{
-                  background: 'linear-gradient(135deg, #7928ca 0%, #ff0080 100%)',
-                  px: 4,
-                  py: 1.5,
-                  fontSize: '1.1rem',
-                  borderRadius: '12px',
+                  backgroundColor: 'rgba(129, 74, 200, 1)',
+                  color: 'white',
+                  px: 5,
+                  py: 2,
+                  fontSize: '16px',
+                  borderRadius: '8px',
                   textTransform: 'none',
                   fontWeight: 600,
+                  border: '1px solid rgba(129, 74, 200, 0.5)',
+                  boxShadow: '0 4px 20px rgba(129, 74, 200, 0.3)',
+                  transition: 'all 0.3s ease',
+                  '&:hover': {
+                    backgroundColor: 'rgba(129, 74, 200, 0.9)',
+                    borderColor: 'rgba(129, 74, 200, 0.7)',
+                    boxShadow: '0 6px 30px rgba(129, 74, 200, 0.4)',
+                    transform: 'translateY(-2px)',
+                  },
                 }}
               >
                 Post an RFP
               </Button>
               <Button
-                variant="contained"
+                variant="outlined"
                 size="large"
                 startIcon={<Speed />}
                 onClick={() => navigate('/join-participant')}
                 sx={{
-                  background: 'linear-gradient(135deg, #1976d2 0%, #00bcd4 100%)',
-                  px: 4,
-                  py: 1.5,
-                  fontSize: '1.1rem',
-                  borderRadius: '12px',
+                  backgroundColor: 'transparent',
+                  color: 'white',
+                  px: 5,
+                  py: 2,
+                  fontSize: '16px',
+                  borderRadius: '8px',
                   textTransform: 'none',
                   fontWeight: 600,
+                  border: '1px solid rgb(34, 34, 34)',
+                  transition: 'all 0.3s ease',
+                  '&:hover': {
+                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                    borderColor: 'rgb(50, 50, 50)',
+                    transform: 'translateY(-2px)',
+                  },
                 }}
               >
                 Submit a Bid
