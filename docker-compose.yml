@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  # Midnight Proof Server for local development
+  proof-server:
+    image: midnightnetwork/proof-server:latest
+    container_name: midnauction-proof-server
+    ports:
+      - "6301:6300"  # Using 6301 to avoid conflict with your other proof server
+    environment:
+      - PROOF_SERVER_PORT=6300
+    networks:
+      - midnauction-network
+
+networks:
+  midnauction-network:
+    driver: bridge

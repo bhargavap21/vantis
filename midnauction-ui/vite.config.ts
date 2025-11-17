@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import wasm from 'vite-plugin-wasm';
 import topLevelAwait from 'vite-plugin-top-level-await';
 import { viteCommonjs } from '@originjs/vite-plugin-commonjs';
+import { patchMidnightNetworkId } from './vite-plugin-patch-network-id';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -41,6 +42,8 @@ export default defineConfig({
       promiseExportName: '__tla',
       promiseImportName: (i) => `__tla_${i}`,
     }),
+    // Patch Midnight SDK network ID in pre-bundled dependencies
+    patchMidnightNetworkId('TestNet'),
     // Custom resolver for handling problematic modules
     {
       name: 'wasm-module-resolver',
@@ -73,16 +76,19 @@ export default defineConfig({
         '.wasm': 'binary',
       },
     },
-    // Explicitly include these packages for pre-bundling, but force ESM
+    // Pre-bundle most packages for browser compatibility
     include: ['@midnight-ntwrk/compact-runtime'],
-    // Exclude WASM files and modules with top-level await from optimization
+    // Only exclude WASM and packages with top-level await
     exclude: [
       '@midnight-ntwrk/onchain-runtime',
       '@midnight-ntwrk/onchain-runtime/midnight_onchain_runtime_wasm_bg.wasm',
       '@midnight-ntwrk/onchain-runtime/midnight_onchain_runtime_wasm.js',
     ],
   },
-  define: {},
+  define: {
+    // Force network ID to be TestNet at build/bundle time
+    '__MIDNIGHT_NETWORK_ID__': JSON.stringify('TestNet'),
+  },
   // Add specific import configuration for more control
   resolve: {
     // Ensure WASM files are loaded properly

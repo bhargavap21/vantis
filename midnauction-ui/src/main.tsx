@@ -1,7 +1,9 @@
+// CRITICAL: Import bootstrap FIRST to set network ID before any other Midnight SDK modules
+import './bootstrap';
+
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
-import { NetworkId, setNetworkId } from '@midnight-ntwrk/midnight-js-network-id';
 import { DeployedAuctionProvider } from './contexts/DeployedAuctionContext';
 import { Buffer } from 'buffer';
 window.Buffer = Buffer;
@@ -17,11 +19,7 @@ const logger = {
   level: 'info' as const
 };
 
-const networkId = (import.meta.env.VITE_NETWORK_ID as NetworkId) || 'TestNet';
-
-logger.trace('networkId = ', String(networkId));
-
-setNetworkId(networkId as NetworkId);
+logger.trace('Using TestNet with public infrastructure');
 
 createRoot(document.getElementById('root') as HTMLElement).render(
   <StrictMode>

@@ -1,193 +1,172 @@
 {
-  "hash": "6325b425",
-  "configHash": "66e2729f",
+  "hash": "c6803ec3",
+  "configHash": "88176416",
   "lockfileHash": "d55745c7",
-  "browserHash": "c3131e0b",
+  "browserHash": "e0cb629e",
   "optimized": {
     "@midnight-ntwrk/compact-runtime": {
       "src": "../../node_modules/@midnight-ntwrk/compact-runtime/dist/runtime.js",
       "file": "@midnight-ntwrk_compact-runtime.js",
-      "fileHash": "41712241",
+      "fileHash": "b43473df",
       "needsInterop": true
     },
     "react": {
       "src": "../../node_modules/react/index.js",
       "file": "react.js",
-      "fileHash": "c31c2b64",
+      "fileHash": "4fbaa655",
       "needsInterop": true
     },
     "react-dom": {
       "src": "../../node_modules/react-dom/index.js",
       "file": "react-dom.js",
-      "fileHash": "8793959c",
+      "fileHash": "ea2d1616",
       "needsInterop": true
     },
     "react/jsx-dev-runtime": {
       "src": "../../node_modules/react/jsx-dev-runtime.js",
       "file": "react_jsx-dev-runtime.js",
-      "fileHash": "b45b7efe",
+      "fileHash": "34c6d30c",
       "needsInterop": true
     },
     "react/jsx-runtime": {
       "src": "../../node_modules/react/jsx-runtime.js",
       "file": "react_jsx-runtime.js",
-      "fileHash": "1b89de23",
+      "fileHash": "679e2b54",
       "needsInterop": true
     },
     "@midnight-ntwrk/ledger": {
       "src": "../../node_modules/@midnight-ntwrk/ledger/midnight_ledger_wasm.js",
       "file": "@midnight-ntwrk_ledger.js",
-      "fileHash": "66454fc0",
+      "fileHash": "bf606f33",
       "needsInterop": false
     },
     "@midnight-ntwrk/midnight-js-contracts": {
       "src": "../../../node_modules/@midnight-ntwrk/midnight-js-contracts/dist/index.mjs",
       "file": "@midnight-ntwrk_midnight-js-contracts.js",
-      "fileHash": "80ae7592",
+      "fileHash": "f13725d2",
       "needsInterop": false
     },
     "@midnight-ntwrk/midnight-js-fetch-zk-config-provider": {
       "src": "../../node_modules/@midnight-ntwrk/midnight-js-fetch-zk-config-provider/dist/index.mjs",
       "file": "@midnight-ntwrk_midnight-js-fetch-zk-config-provider.js",
-      "fileHash": "1b4c71b8",
+      "fileHash": "3f61fb5f",
       "needsInterop": false
     },
     "@midnight-ntwrk/midnight-js-http-client-proof-provider": {
       "src": "../../node_modules/@midnight-ntwrk/midnight-js-http-client-proof-provider/dist/index.mjs",
       "file": "@midnight-ntwrk_midnight-js-http-client-proof-provider.js",
-      "fileHash": "e4f16c55",
+      "fileHash": "38daa51b",
       "needsInterop": false
     },
     "@midnight-ntwrk/midnight-js-indexer-public-data-provider": {
       "src": "../../node_modules/@midnight-ntwrk/midnight-js-indexer-public-data-provider/dist/index.mjs",
       "file": "@midnight-ntwrk_midnight-js-indexer-public-data-provider.js",
-      "fileHash": "ccf35c2d",
+      "fileHash": "2e533191",
       "needsInterop": false
     },
     "@midnight-ntwrk/midnight-js-level-private-state-provider": {
       "src": "../../node_modules/@midnight-ntwrk/midnight-js-level-private-state-provider/dist/index.mjs",
       "file": "@midnight-ntwrk_midnight-js-level-private-state-provider.js",
-      "fileHash": "c2e382fa",
+      "fileHash": "62ceb5a2",
       "needsInterop": false
     },
     "@midnight-ntwrk/midnight-js-network-id": {
       "src": "../../node_modules/@midnight-ntwrk/midnight-js-network-id/dist/index.mjs",
       "file": "@midnight-ntwrk_midnight-js-network-id.js",
-      "fileHash": "e3976f40",
+      "fileHash": "065b22df",
       "needsInterop": false
     },
     "@midnight-ntwrk/midnight-js-types": {
       "src": "../../node_modules/@midnight-ntwrk/midnight-js-types/dist/index.mjs",
       "file": "@midnight-ntwrk_midnight-js-types.js",
-      "fileHash": "4fc93dfa",
+      "fileHash": "ba4a67be",
+      "needsInterop": false
+    },
+    "@midnight-ntwrk/wallet-sdk-address-format": {
+      "src": "../../../node_modules/@midnight-ntwrk/wallet-sdk-address-format/dist/index.js",
+      "file": "@midnight-ntwrk_wallet-sdk-address-format.js",
+      "fileHash": "f794a605",
       "needsInterop": false
     },
     "@midnight-ntwrk/zswap": {
       "src": "../../node_modules/@midnight-ntwrk/zswap/midnight_zswap_wasm.js",
       "file": "@midnight-ntwrk_zswap.js",
-      "fileHash": "b2c369cc",
+      "fileHash": "c7f4ea19",
       "needsInterop": false
     },
     "@mui/icons-material": {
       "src": "../../node_modules/@mui/icons-material/esm/index.js",
       "file": "@mui_icons-material.js",
-      "fileHash": "ad93c13c",
+      "fileHash": "5b716fcb",
       "needsInterop": false
     },
     "@mui/material": {
       "src": "../../node_modules/@mui/material/esm/index.js",
       "file": "@mui_material.js",
-      "fileHash": "09c563a0",
+      "fileHash": "6ac4462d",
       "needsInterop": false
     },
     "@mui/material/styles": {
       "src": "../../node_modules/@mui/material/esm/styles/index.js",
       "file": "@mui_material_styles.js",
-      "fileHash": "2557eee6",
+      "fileHash": "e78367d7",
       "needsInterop": false
     },
     "buffer": {
       "src": "../../node_modules/buffer/index.js",
       "file": "buffer.js",
-      "fileHash": "b9b06ba4",
+      "fileHash": "bfd0c587",
       "needsInterop": true
     },
     "fp-ts/function": {
       "src": "../../node_modules/fp-ts/es6/function.js",
       "file": "fp-ts_function.js",
-      "fileHash": "ec609ef4",
+      "fileHash": "165f2700",
       "needsInterop": false
     },
     "react-dom/client": {
       "src": "../../node_modules/react-dom/client.js",
       "file": "react-dom_client.js",
-      "fileHash": "69c60e4b",
+      "fileHash": "d6cc9706",
       "needsInterop": true
     },
     "react-router-dom": {
       "src": "../../node_modules/react-router-dom/dist/index.mjs",
       "file": "react-router-dom.js",
-      "fileHash": "967570c1",
+      "fileHash": "d9795fe6",
       "needsInterop": false
     },
     "rxjs": {
       "src": "../../node_modules/rxjs/dist/esm5/index.js",
       "file": "rxjs.js",
-      "fileHash": "e5de8384",
+      "fileHash": "58c132e7",
       "needsInterop": false
     },
     "semver": {
       "src": "../../node_modules/semver/semver.js",
       "file": "semver.js",
-      "fileHash": "2465fe21",
+      "fileHash": "a79932ac",
       "needsInterop": true
-    },
-    "@midnight-ntwrk/wallet-sdk-address-format": {
-      "src": "../../../node_modules/@midnight-ntwrk/wallet-sdk-address-format/dist/index.js",
-      "file": "@midnight-ntwrk_wallet-sdk-address-format.js",
-      "fileHash": "640a1962",
-      "needsInterop": false
     }
   },
   "chunks": {
-    "chunk-WVP6F34Y": {
-      "file": "chunk-WVP6F34Y.js"
-    },
-    "chunk-IAIRP4MW": {
-      "file": "chunk-IAIRP4MW.js"
-    },
-    "chunk-34XQ3RRL": {
-      "file": "chunk-34XQ3RRL.js"
-    },
-    "chunk-NB6U6WGT": {
-      "file": "chunk-NB6U6WGT.js"
-    },
     "chunk-BMZENLVO": {
       "file": "chunk-BMZENLVO.js"
-    },
-    "chunk-N77U2XDX": {
-      "file": "chunk-N77U2XDX.js"
-    },
-    "chunk-DNGSTDAL": {
-      "file": "chunk-DNGSTDAL.js"
-    },
-    "chunk-BSSADFW7": {
-      "file": "chunk-BSSADFW7.js"
     },
     "chunk-322H6AID": {
       "file": "chunk-322H6AID.js"
     },
-    "chunk-2ZFTAX75": {
-      "file": "chunk-2ZFTAX75.js"
+    "chunk-42WZGNVG": {
+      "file": "chunk-42WZGNVG.js"
+    },
+    "chunk-DYCFESXL": {
+      "file": "chunk-DYCFESXL.js"
+    },
+    "chunk-TFYWH4TQ": {
+      "file": "chunk-TFYWH4TQ.js"
     },
     "chunk-W2VP353T": {
       "file": "chunk-W2VP353T.js"
-    },
-    "chunk-Q2Z5QJVJ": {
-      "file": "chunk-Q2Z5QJVJ.js"
-    },
-    "chunk-BHZHBNKN": {
-      "file": "chunk-BHZHBNKN.js"
     },
     "chunk-M554INQQ": {
       "file": "chunk-M554INQQ.js"
@@ -195,14 +174,35 @@
     "chunk-K4NLKXWU": {
       "file": "chunk-K4NLKXWU.js"
     },
+    "chunk-BSSADFW7": {
+      "file": "chunk-BSSADFW7.js"
+    },
+    "chunk-2ZFTAX75": {
+      "file": "chunk-2ZFTAX75.js"
+    },
+    "chunk-NB6U6WGT": {
+      "file": "chunk-NB6U6WGT.js"
+    },
     "chunk-5GTCT7JP": {
       "file": "chunk-5GTCT7JP.js"
     },
     "chunk-EDDV2GWR": {
       "file": "chunk-EDDV2GWR.js"
     },
+    "chunk-N77U2XDX": {
+      "file": "chunk-N77U2XDX.js"
+    },
+    "chunk-DNGSTDAL": {
+      "file": "chunk-DNGSTDAL.js"
+    },
+    "chunk-Q2Z5QJVJ": {
+      "file": "chunk-Q2Z5QJVJ.js"
+    },
     "chunk-Q7UXQQUV": {
       "file": "chunk-Q7UXQQUV.js"
+    },
+    "chunk-BHZHBNKN": {
+      "file": "chunk-BHZHBNKN.js"
     },
     "chunk-V4OQ3NZ2": {
       "file": "chunk-V4OQ3NZ2.js"

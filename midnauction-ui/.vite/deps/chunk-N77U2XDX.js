@@ -72,7 +72,7 @@ var toZswapNetworkId = (id) => {
       throw new NetworkIdTypeError(String(id));
   }
 };
-var currentNetworkId = NetworkId4.Undeployed;
+var currentNetworkId = NetworkId4.TestNet;
 var setNetworkId = (id) => {
   currentNetworkId = id;
 };

@@ -41,7 +41,8 @@ import {
 import { type CoinInfo, Transaction, type TransactionId } from '@midnight-ntwrk/ledger';
 import { Transaction as ZswapTransaction } from '@midnight-ntwrk/zswap';
 import semver from 'semver';
-import { getLedgerNetworkId, getZswapNetworkId } from '@midnight-ntwrk/midnight-js-network-id';
+import { getLedgerNetworkId, getZswapNetworkId, setNetworkId, NetworkId } from '@midnight-ntwrk/midnight-js-network-id';
+import { MidnightBech32m } from '@midnight-ntwrk/wallet-sdk-address-format';
 
 /**
  * An in-progress auction deployment.
@@ -168,13 +169,18 @@ export class BrowserDeployedAuctionManager implements DeployedAuctionAPIProvider
   private async deployDeployment(deployment: BehaviorSubject<AuctionDeployment>, auctionConfig?: AuctionConfig): Promise<void> {
     try {
       const providers = await this.getProviders();
-      
+
       if (!auctionConfig) {
         throw new Error('Auction configuration is required for deployment');
       }
-      
+
+      console.log('🚀 About to call MidnauctionAPI.deploy with network IDs:', {
+        'Ledger': getLedgerNetworkId(),
+        'Zswap': getZswapNetworkId()
+      });
+
       const api = await MidnauctionAPI.deploy(
-        providers, 
+        providers,
         auctionConfig.productName,
         auctionConfig.productDescription,
         auctionConfig.rounds,
@@ -220,14 +226,32 @@ const initializeProviders = async (logger: Logger): Promise<MidnauctionProviders
   const walletState = await wallet.state();
   const zkConfigPath = window.location.origin;
 
-  console.log(`Connecting to wallet with network ID: ${getLedgerNetworkId()}`);
+  console.log('✅ Connected to Lace Midnight Preview wallet!');
+
+  // Network ID is forced to Undeployed in main.tsx at module load time
+  const parsed = MidnightBech32m.parse(walletState.coinPublicKey);
+  console.log('📡 Wallet address network:', parsed.network);
+  console.log('🌐 Global Network ID:', {
+    'Ledger': getLedgerNetworkId(),
+    'Zswap': getZswapNetworkId()
+  });
+
+  // Override proof server to use local instance for Undeployed network
+  const proofServerUri = getLedgerNetworkId() === 0
+    ? 'http://localhost:6301'  // Local proof server for Undeployed
+    : uris.proverServerUri;     // Remote proof server for TestNet/MainNet
+
+  console.log('🔧 Using proof server:', proofServerUri);
+  console.log('📊 Wallet state:', {
+    'coinPublicKey': walletState.coinPublicKey?.substring(0, 40) + '...',
+  });
 
   return {
     privateStateProvider: levelPrivateStateProvider({
       privateStateStoreName: 'midnauction-private-state',
     }),
     zkConfigProvider: new FetchZkConfigProvider<MidnauctionCircuitKeys>(zkConfigPath, fetch.bind(window)),
-    proofProvider: httpClientProofProvider(uris.proverServerUri),
+    proofProvider: httpClientProofProvider(proofServerUri),
     publicDataProvider: indexerPublicDataProvider(uris.indexerUri, uris.indexerWsUri),
     walletProvider: {
       coinPublicKey: walletState.coinPublicKey,
@@ -257,7 +281,28 @@ const connectToWallet = (logger: Logger): Promise<{ wallet: DAppConnectorWalletA
   return firstValueFrom(
     fnPipe(
       interval(100),
-      map(() => window.midnight?.mnLace),
+      map(() => {
+        // Explicitly check for Midnight Lace Preview extension
+        const midnightAPI = window.midnight?.mnLace;
+
+        // Debug: Check what wallet extensions are available
+        if (!window.midnight) {
+          console.warn('❌ window.midnight is not defined!');
+          console.log('🔍 Checking available wallet APIs:', {
+            'window.cardano': !!window.cardano,
+            'window.ethereum': !!window.ethereum,
+            'Available window properties': Object.keys(window).filter(k => k.includes('lace') || k.includes('midnight') || k.includes('wallet'))
+          });
+        } else {
+          console.log('✅ window.midnight exists!', {
+            'window.midnight.mnLace exists': !!midnightAPI,
+            'API version': midnightAPI?.apiVersion,
+            'midnight properties': Object.keys(window.midnight)
+          });
+        }
+
+        return midnightAPI;
+      }),
       tap((connectorAPI) => {
         logger.info(connectorAPI, 'Check for wallet connector API');
       }),
@@ -284,12 +329,18 @@ const connectToWallet = (logger: Logger): Promise<{ wallet: DAppConnectorWalletA
       }),
       take(1),
       timeout({
-        first: 1_000,
+        first: 5_000,
         with: () =>
           throwError(() => {
             logger.error('Could not find wallet connector API');
+            console.error('❌ Lace Midnight Preview extension not found!');
+            console.error('Please ensure:');
+            console.error('1. Lace Midnight Preview extension is installed in Chrome');
+            console.error('2. The extension is enabled');
+            console.error('3. The extension has permission to run on localhost');
+            console.error('4. You\'ve refreshed the page after installing/enabling the extension');
 
-            return new Error('Could not find Midnight Lace wallet. Extension installed?');
+            return new Error('Could not find Midnight Lace wallet. Please install and enable the Lace Midnight Preview extension in Chrome.');
           }),
       }),
       concatMap(async (connectorAPI) => {

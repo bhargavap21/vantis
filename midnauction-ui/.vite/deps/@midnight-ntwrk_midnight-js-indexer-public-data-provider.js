@@ -16,23 +16,12 @@ import {
   zip
 } from "./chunk-BMZENLVO.js";
 import {
-  getLedgerNetworkId,
-  getNetworkId,
-  getRuntimeNetworkId,
-  networkIdToHex
-} from "./chunk-N77U2XDX.js";
-import "./chunk-DNGSTDAL.js";
+  require_buffer
+} from "./chunk-322H6AID.js";
 import {
   assertIsContractAddress
 } from "./chunk-BSSADFW7.js";
-import {
-  require_buffer
-} from "./chunk-322H6AID.js";
 import "./chunk-2ZFTAX75.js";
-import {
-  require_runtime
-} from "./chunk-Q2Z5QJVJ.js";
-import "./chunk-BHZHBNKN.js";
 import {
   require_browser_ponyfill
 } from "./chunk-5GTCT7JP.js";
@@ -43,9 +32,20 @@ import {
   SucceedEntirely
 } from "./chunk-EDDV2GWR.js";
 import {
+  getLedgerNetworkId,
+  getNetworkId,
+  getRuntimeNetworkId,
+  networkIdToHex
+} from "./chunk-N77U2XDX.js";
+import "./chunk-DNGSTDAL.js";
+import {
+  require_runtime
+} from "./chunk-Q2Z5QJVJ.js";
+import {
   Transaction,
   ZswapChainState
 } from "./chunk-Q7UXQQUV.js";
+import "./chunk-BHZHBNKN.js";
 import {
   __commonJS,
   __esm,

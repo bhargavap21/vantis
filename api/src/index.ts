@@ -175,13 +175,16 @@ export class MidnauctionAPI implements DeployedMidnauctionAPI {
     // Get the auctioneer public key from the wallet
     // Get the wallet's coin public key (Bech32 string) and decode it for contract initialization
     const coinPKString = providers.walletProvider.coinPublicKey;
-    console.log('🔍 coinPublicKey from wallet:', typeof coinPKString, coinPKString.substring(0, 30) + '...');
-    
-    // Decode the Bech32 string to raw bytes for the contract initializer
+    console.log('🔍 Original coinPublicKey from wallet:', coinPKString.substring(0, 50) + '...');
+
+    // Parse and decode the Bech32 address from the wallet
     const parsed = MidnightBech32m.parse(coinPKString);
+    console.log('📡 Wallet address network:', parsed.network);
+
+    // Decode using the wallet's network directly (not relying on global network ID)
     const decoded = ShieldedCoinPublicKey.codec.decode(parsed.network, parsed);
     const auctioneerPK = new Uint8Array(decoded.data);
-    console.log('✅ Decoded for contract initializer: Uint8Array with', auctioneerPK.length, 'bytes');
+    console.log('✅ Decoded coinPublicKey to bytes:', auctioneerPK.length, 'bytes');
     
     logger?.info('Deployment parameters', {
       productName,
@@ -201,17 +204,18 @@ export class MidnauctionAPI implements DeployedMidnauctionAPI {
     
     let deployedMidnauctionContract;
     try {
+      console.log('🏗️ Calling deployContract with args:', {
+        productName,
+        productDescription,
+        rounds,
+        auctioneerPK: auctioneerPK.slice(0, 10)
+      });
+
       deployedMidnauctionContract = await deployContract<typeof midnauctionContractInstance>(providers, {
         privateStateId: uniquePrivateStateId,
         contract: midnauctionContractInstance,
         initialPrivateState: freshPrivateState,
-        initialState: (context) => midnauctionContractInstance.initialState(
-          context,
-          productName,
-          productDescription,
-          rounds,
-          auctioneerPK
-        ),
+        args: [productName, productDescription, rounds, auctioneerPK],
       });
     } catch (error) {
       console.error('❌ deployContract failed:', error);

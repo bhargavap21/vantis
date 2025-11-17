@@ -2,12 +2,6 @@ import {
   require_lodash
 } from "./chunk-NB6U6WGT.js";
 import {
-  getLedgerNetworkId
-} from "./chunk-N77U2XDX.js";
-import "./chunk-DNGSTDAL.js";
-import "./chunk-Q2Z5QJVJ.js";
-import "./chunk-BHZHBNKN.js";
-import {
   require_browser_ponyfill
 } from "./chunk-5GTCT7JP.js";
 import {
@@ -15,8 +9,14 @@ import {
   createUnbalancedTx
 } from "./chunk-EDDV2GWR.js";
 import {
+  getLedgerNetworkId
+} from "./chunk-N77U2XDX.js";
+import "./chunk-DNGSTDAL.js";
+import "./chunk-Q2Z5QJVJ.js";
+import {
   Transaction
 } from "./chunk-Q7UXQQUV.js";
+import "./chunk-BHZHBNKN.js";
 import {
   __commonJS,
   __toESM

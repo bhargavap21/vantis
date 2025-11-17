@@ -8,6 +8,12 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- CRITICAL: Set network ID before ANY modules load -->
+    <script type="module">
+      import { setNetworkId, NetworkId } from '@midnight-ntwrk/midnight-js-network-id';
+      setNetworkId(NetworkId.TestNet);
+      console.log('✅ HTML: Set NetworkId to TestNet before main.tsx');
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
