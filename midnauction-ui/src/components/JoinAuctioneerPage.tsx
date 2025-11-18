@@ -5,17 +5,17 @@ import {
   Container,
   Box,
   Typography,
-  Card,
-  CardContent,
   TextField,
   Button,
-  Alert,
   InputAdornment,
+  AppBar,
+  Toolbar,
 } from '@mui/material';
 import {
   ArrowBack,
   Search,
   Gavel,
+  Menu as MenuIcon,
 } from '@mui/icons-material';
 
 export function JoinAuctioneerPage() {
@@ -59,36 +59,225 @@ export function JoinAuctioneerPage() {
   };
 
   return (
-    <Container maxWidth="md" sx={{ mt: 4, mb: 4 }}>
-      <Box mb={4}>
-        <Button
-          startIcon={<ArrowBack />}
-          onClick={handleBack}
-          sx={{ mb: 2 }}
-        >
-          Back to Home
-        </Button>
-        
-        <Typography variant="h4" component="h1" gutterBottom>
-          Access as Auctioneer
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Enter your auction contract address to manage it
-        </Typography>
-      </Box>
+    <Box sx={{ minHeight: '100vh', backgroundColor: '#000000', margin: 0, padding: 0 }}>
+      {/* Navigation Header */}
+      <AppBar
+        position="fixed"
+        elevation={0}
+        sx={{
+          background: 'rgba(18, 18, 18, 0.8)',
+          backdropFilter: 'blur(10px)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+        }}
+      >
+        <Container maxWidth="lg">
+          <Toolbar sx={{ justifyContent: 'space-between', py: 1 }}>
+            <Typography
+              variant="h5"
+              sx={{
+                fontWeight: 700,
+                fontSize: '1.5rem',
+                color: 'white',
+                cursor: 'pointer',
+                letterSpacing: '-0.02em',
+              }}
+              onClick={() => navigate('/')}
+            >
+              VANTIS
+            </Typography>
+            <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
+              <Button
+                color="inherit"
+                onClick={() => navigate('/')}
+                sx={{
+                  textTransform: 'none',
+                  display: { xs: 'none', md: 'inline-flex' },
+                  fontSize: '1rem',
+                  fontWeight: 400,
+                  color: 'rgba(255, 255, 255, 0.9)',
+                  '&:hover': {
+                    color: 'white',
+                    backgroundColor: 'transparent',
+                  }
+                }}
+              >
+                Home
+              </Button>
+              <Button
+                color="inherit"
+                onClick={() => navigate('/join-participant')}
+                sx={{
+                  textTransform: 'none',
+                  display: { xs: 'none', md: 'inline-flex' },
+                  fontSize: '1rem',
+                  fontWeight: 400,
+                  color: 'rgba(255, 255, 255, 0.9)',
+                  '&:hover': {
+                    color: 'white',
+                    backgroundColor: 'transparent',
+                  }
+                }}
+              >
+                Join Auction
+              </Button>
+              <Button
+                color="inherit"
+                onClick={() => navigate('/join-auctioneer')}
+                sx={{
+                  textTransform: 'none',
+                  display: { xs: 'none', md: 'inline-flex' },
+                  fontSize: '1rem',
+                  fontWeight: 400,
+                  color: 'rgba(255, 255, 255, 0.9)',
+                  '&:hover': {
+                    color: 'white',
+                    backgroundColor: 'transparent',
+                  }
+                }}
+              >
+                Manage Auction
+              </Button>
+              <Button
+                color="inherit"
+                onClick={() => navigate('/create-auction')}
+                sx={{
+                  textTransform: 'none',
+                  display: { xs: 'none', md: 'inline-flex' },
+                  fontSize: '1rem',
+                  fontWeight: 400,
+                  color: 'rgba(255, 255, 255, 0.9)',
+                  '&:hover': {
+                    color: 'white',
+                    backgroundColor: 'transparent',
+                  }
+                }}
+              >
+                Create Auction
+              </Button>
+              <MenuIcon sx={{ display: { xs: 'block', md: 'none' } }} />
+            </Box>
+          </Toolbar>
+        </Container>
+      </AppBar>
 
-      <Card>
-        <CardContent sx={{ p: 4 }}>
+      <Container maxWidth="md" sx={{ pt: 12 }}>
+        {/* Back Button */}
+        <Box mb={6}>
+          <Button
+            startIcon={<ArrowBack />}
+            onClick={handleBack}
+            sx={{
+              color: 'rgba(255, 255, 255, 0.7)',
+              textTransform: 'none',
+              fontSize: '15px',
+              '&:hover': {
+                color: 'white',
+                backgroundColor: 'transparent',
+              },
+            }}
+          >
+            Back to Home
+          </Button>
+        </Box>
+
+        {/* Header Section */}
+        <Box sx={{ textAlign: 'center', mb: 6 }}>
+          <Box
+            sx={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: 'rgba(13, 13, 13, 0.8)',
+              border: '1px solid rgb(34, 34, 34)',
+              borderRadius: '6px',
+              px: 2.5,
+              py: 1,
+              mb: 3,
+            }}
+          >
+            <Typography
+              component="p"
+              sx={{
+                fontSize: '12px',
+                fontWeight: 600,
+                letterSpacing: '0.05em',
+                color: 'white',
+                lineHeight: 1.2,
+                m: 0,
+              }}
+            >
+              Auctioneer Access
+            </Typography>
+          </Box>
+
+          <Typography
+            component="h1"
+            sx={{
+              fontSize: { xs: '36px', md: '48px' },
+              fontWeight: 700,
+              lineHeight: 1.1,
+              color: 'white',
+              mb: 2,
+              letterSpacing: '-0.02em',
+              fontFamily: 'Inter, sans-serif',
+            }}
+          >
+            Access as Auctioneer
+          </Typography>
+
+          <Typography
+            sx={{
+              fontSize: { xs: '16px', md: '18px' },
+              fontWeight: 400,
+              lineHeight: 1.6,
+              color: 'rgba(255, 255, 255, 0.65)',
+              maxWidth: '600px',
+              mx: 'auto',
+            }}
+          >
+            Enter your auction contract address to manage it
+          </Typography>
+        </Box>
+
+        {/* Main Card */}
+        <Box
+          sx={{
+            backgroundColor: 'rgba(255, 255, 255, 0.03)',
+            border: '1px solid rgb(34, 34, 34)',
+            borderRadius: '12px',
+            p: { xs: 4, md: 5 },
+            mb: 4,
+          }}
+        >
           {(error || localError) && (
-            <Alert severity="error" sx={{ mb: 3 }}>
-              {error || localError}
-            </Alert>
+            <Box
+              sx={{
+                backgroundColor: 'rgba(211, 47, 47, 0.1)',
+                border: '1px solid rgba(211, 47, 47, 0.3)',
+                borderRadius: '8px',
+                p: 2,
+                mb: 3,
+              }}
+            >
+              <Typography sx={{ color: '#f44336', fontSize: '14px' }}>
+                {error || localError}
+              </Typography>
+            </Box>
           )}
 
-          <Box mb={3}>
+          <Box mb={4}>
+            <Typography
+              sx={{
+                fontSize: '14px',
+                fontWeight: 600,
+                color: 'white',
+                mb: 1.5,
+              }}
+            >
+              Contract Address
+            </Typography>
             <TextField
               fullWidth
-              label="Contract Address"
               value={contractAddress}
               onChange={handleAddressChange}
               placeholder="0x1234567890abcdef1234567890abcdef12345678"
@@ -96,58 +285,128 @@ export function JoinAuctioneerPage() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <Search />
+                    <Search sx={{ color: 'rgba(255, 255, 255, 0.5)' }} />
                   </InputAdornment>
                 ),
+                sx: {
+                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  borderRadius: '8px',
+                  color: 'white',
+                  fontSize: '15px',
+                  '& fieldset': {
+                    borderColor: 'rgb(34, 34, 34)',
+                  },
+                  '&:hover fieldset': {
+                    borderColor: 'rgb(50, 50, 50)',
+                  },
+                  '&.Mui-focused fieldset': {
+                    borderColor: 'rgba(129, 74, 200, 0.5)',
+                  },
+                },
               }}
-              helperText="Enter the contract address of the auction you created"
             />
+            <Typography
+              sx={{
+                fontSize: '13px',
+                color: 'rgba(255, 255, 255, 0.5)',
+                mt: 1,
+              }}
+            >
+              Enter the contract address of the auction you created
+            </Typography>
           </Box>
 
-          <Box display="flex" justifyContent="space-between">
+          <Box display="flex" gap={2} justifyContent="flex-end">
             <Button
               variant="outlined"
               onClick={handleBack}
               size="large"
+              sx={{
+                color: 'white',
+                borderColor: 'rgb(34, 34, 34)',
+                textTransform: 'none',
+                fontSize: '15px',
+                px: 4,
+                py: 1.5,
+                borderRadius: '8px',
+                '&:hover': {
+                  borderColor: 'rgb(50, 50, 50)',
+                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                },
+              }}
             >
               Cancel
             </Button>
-            
+
             <Button
               variant="contained"
-              color="success"
               onClick={handleAccessAuction}
               disabled={!contractAddress.trim() || loading}
               startIcon={<Gavel />}
               size="large"
+              sx={{
+                backgroundColor: 'rgba(129, 74, 200, 1)',
+                color: 'white',
+                textTransform: 'none',
+                fontSize: '15px',
+                fontWeight: 600,
+                px: 4,
+                py: 1.5,
+                borderRadius: '8px',
+                boxShadow: '0 4px 20px rgba(129, 74, 200, 0.3)',
+                '&:hover': {
+                  backgroundColor: 'rgba(129, 74, 200, 0.9)',
+                },
+                '&:disabled': {
+                  backgroundColor: 'rgba(129, 74, 200, 0.3)',
+                  color: 'rgba(255, 255, 255, 0.5)',
+                },
+              }}
             >
               {loading ? 'Verifying...' : 'Access as Auctioneer'}
             </Button>
           </Box>
-        </CardContent>
-      </Card>
+        </Box>
 
-      <Box mt={4}>
-        <Alert severity="info">
-          <Typography variant="body2">
-            <strong>Auctioneer Panel</strong><br />
+        {/* Info Boxes */}
+        <Box
+          sx={{
+            backgroundColor: 'rgba(33, 150, 243, 0.1)',
+            border: '1px solid rgba(33, 150, 243, 0.3)',
+            borderRadius: '12px',
+            p: 3,
+            mb: 3,
+          }}
+        >
+          <Typography sx={{ fontSize: '15px', fontWeight: 600, color: 'white', mb: 2 }}>
+            Auctioneer Panel
+          </Typography>
+          <Typography sx={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.7)', lineHeight: 1.7 }}>
             As an auctioneer you will have access to:<br />
             • View all private bids received<br />
             • Control auction phases<br />
             • Reveal bids when you decide<br />
             • Manage the complete auction process
           </Typography>
-        </Alert>
-      </Box>
+        </Box>
 
-      <Box mt={3}>
-        <Alert severity="warning">
-          <Typography variant="body2">
-            <strong>Security:</strong> Only the original creator of the auction can access
+        <Box
+          sx={{
+            backgroundColor: 'rgba(255, 152, 0, 0.1)',
+            border: '1px solid rgba(255, 152, 0, 0.3)',
+            borderRadius: '12px',
+            p: 3,
+          }}
+        >
+          <Typography sx={{ fontSize: '15px', fontWeight: 600, color: 'white', mb: 2 }}>
+            Security
+          </Typography>
+          <Typography sx={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.7)', lineHeight: 1.7 }}>
+            Only the original creator of the auction can access
             as an auctioneer. The system will verify your permissions automatically.
           </Typography>
-        </Alert>
-      </Box>
-    </Container>
+        </Box>
+      </Container>
+    </Box>
   );
 }

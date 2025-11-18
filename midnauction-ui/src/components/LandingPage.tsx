@@ -88,7 +88,7 @@ export function LandingPage() {
                   }
                 }}
               >
-                About
+                Join Auction
               </Button>
               <Button
                 color="inherit"
@@ -105,7 +105,7 @@ export function LandingPage() {
                   }
                 }}
               >
-                Blog
+                Manage Auction
               </Button>
               <Button
                 color="inherit"
@@ -122,7 +122,7 @@ export function LandingPage() {
                   }
                 }}
               >
-                Contact
+                Create Auction
               </Button>
               <MenuIcon sx={{ display: { xs: 'block', md: 'none' } }} />
             </Box>
